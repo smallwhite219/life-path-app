@@ -77,7 +77,7 @@ const App = () => {
                             <div className="relative">
                                 <DatePicker
                                     selected={birthDate}
-                                    onChange={(date) => setBirthDate(date)}
+                                    onChange={(date: Date | null) => setBirthDate(date)}
                                     dateFormat="yyyy/MM/dd"
                                     showYearDropdown
                                     dropdownMode="select"
@@ -130,9 +130,9 @@ const App = () => {
                             exit={{ opacity: 0, scale: 0.95 }}
                             transition={{ type: "spring", stiffness: 100, damping: 20 }}
                         >
-                            {activeTab === 'individual' && <IndividualAnalysis result={result} />}
-                            {activeTab === 'grid' && <NineSquareGrid grid={result.grid} />}
-                            {activeTab === 'fortune' && <FortuneView fortune={result.fortune} lucky={result.lucky} lp={result.lp} />}
+                            {activeTab === 'individual' && result && <IndividualAnalysis result={result} />}
+                            {activeTab === 'grid' && result && <NineSquareGrid grid={result.grid} />}
+                            {activeTab === 'fortune' && result && <FortuneView fortune={result.fortune} lucky={result.lucky} lp={result.lp} />}
                             {activeTab === 'compatibility' && (
                                 <CompatibilityView
                                     birth1={birthDate}
@@ -370,7 +370,7 @@ const CompatibilityView = ({ birth1, birth2, setBirth2 }: { birth1: Date | null,
                         <p className="text-xs text-gray-400 mb-4 uppercase tracking-[0.3em] font-bold">對方生日</p>
                         <DatePicker
                             selected={birth2}
-                            onChange={(date) => setBirth2(date)}
+                            onChange={(date: Date | null) => setBirth2(date)}
                             dateFormat="yyyy/MM/dd"
                             className="w-full bg-transparent border-none text-center outline-none text-3xl font-black tracking-tighter focus:text-rose-400 transition-colors"
                             placeholderText="點擊輸入"
