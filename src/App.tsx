@@ -11,7 +11,8 @@ import {
     ChevronRight,
     Heart,
     Grid as GridIcon,
-    Crown
+    Crown,
+    ScrollText
 } from 'lucide-react';
 
 import {
@@ -22,11 +23,12 @@ import {
     generateLuckyNumbers
 } from './utils/LifePathCalculator';
 import { personalityData } from './data/PersonalityData';
+import BaziChart from './bazi/components/BaziChart';
 
 const App = () => {
     const [birthDate, setBirthDate] = useState<Date | null>(new Date(1987, 5, 5));
     const [secondaryDate, setSecondaryDate] = useState<Date | null>(null);
-    const [activeTab, setActiveTab] = useState<'individual' | 'grid' | 'fortune' | 'compatibility'>('individual');
+    const [activeTab, setActiveTab] = useState<'individual' | 'grid' | 'fortune' | 'compatibility' | 'bazi'>('individual');
     const [result, setResult] = useState<any>(null);
 
     const handleCalculate = () => {
@@ -103,6 +105,7 @@ const App = () => {
                     {[
                         { id: 'individual', label: '性格分析', icon: Target },
                         { id: 'grid', label: '九宮格命盤', icon: GridIcon },
+                        { id: 'bazi', label: '八字排盤', icon: ScrollText },
                         { id: 'fortune', label: '流年運勢', icon: Calendar },
                         { id: 'compatibility', label: '合盤分析', icon: Users }
                     ].map(tab => (
@@ -140,6 +143,7 @@ const App = () => {
                                     setBirth2={setSecondaryDate}
                                 />
                             )}
+                            {activeTab === 'bazi' && <BaziChart />}
                         </motion.div>
                     )}
                 </AnimatePresence>
